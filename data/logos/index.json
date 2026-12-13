@@ -1,0 +1,11 @@
+{
+  "APU": true,
+  "AIC": true,
+  "ADB": true,
+  "ITLS": true,
+  "EER": true,
+  "ATR": false,
+  "AAR": false,
+  "AOI": false,
+  "ADL": false
+}
