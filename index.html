@@ -1757,6 +1757,7 @@ function setView(view, btn) {
   document.getElementById('tabTradeHist').style.display = (view === 'tradehist') ? '' : 'none';
   document.getElementById('tabOwnership').style.display = (view === 'ownership') ? '' : 'none';
   document.getElementById('tabFinancials').style.display = (view === 'financials') ? '' : 'none';
+  if (view === 'tojim' && klineChart) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); // чарт нуугдсан үед 0 хэмжээтэй болсон бол дахин хэмжинэ
   if (view === 'financials' && currentSym) { finState.sub = 'charts'; loadFinancials(currentSym); }
   if (view === 'general' && currentSym) {
     loadProfile(currentSym);
