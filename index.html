@@ -243,6 +243,7 @@ header{background:var(--white);border-bottom:1px solid var(--border);padding:0 2
 .home-inner{position:relative;max-width:1240px;margin:0 auto;padding:0 28px 56px;}
 .hx{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;min-height:500px;padding:16px 0 0;}
 .hx-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-xlt);border:1px solid var(--blue-lt);border-radius:20px;padding:5px 12px;margin-bottom:20px;}
+.hx-demo{margin-left:8px;color:#d97706;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35);}
 .hx-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite;}
 .hx h1{font-size:clamp(34px,4.5vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1.6px;color:var(--navy);}
 .hx h1 span{background:linear-gradient(100deg,var(--blue),#7c3aed 60%,#059669);-webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -632,6 +633,7 @@ header{background:var(--white);border-bottom:1px solid var(--border);padding:0 2
     <div class="hx">
       <div>
         <div class="hx-eyebrow rise"><i></i><span id="hxEyebrow">Монголын хөрөнгийн бирж</span></div>
+        <div class="hx-eyebrow hx-demo rise">Хязгаарлагдмал өгөгдөлтэй demo хувилбар</div>
         <h1 class="rise" style="animation-delay:.05s">Монголын хөрөнгийн зах зээл <span>нэг дэлгэцэд</span></h1>
         <p class="hx-sub rise" style="animation-delay:.12s">Хувьцаа, бонд, ХБҮЦ, сан, ЗГДҮЦ — үнэ, график, арилжааны түүх, эзэмшлийн бүтцийг нэг дороос хараарай.</p>
         <p class="hx-tag rise" style="animation-delay:.16s">Сайн өгөгдлийн засаглал. Хөрвөх чадвартай зах зээл.</p>
@@ -810,9 +812,9 @@ document.querySelectorAll('img.site-logo').forEach(i => { i.src = LOGO_SRC; });
 document.getElementById('favicon').type = 'image/svg+xml';
 document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#030a1f"/><g transform="translate(9 9) scale(.72)"><path d="M10 7 V54 H57" fill="none" stroke="#6b93ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="23" y="31" width="8" height="12" rx="3" fill="#fff" opacity=".45"/><rect x="35" y="22" width="8" height="21" rx="3" fill="#fff" opacity=".75"/><rect x="47" y="10" width="8" height="33" rx="3" fill="#34d399"/></g></svg>');
 
-const LANG = localStorage.getItem('mp_lang') || 'en';
+const LANG = localStorage.getItem('lx_lang') || 'en';
 document.documentElement.lang = LANG;
-function setLang(l) { if (l === LANG) return; localStorage.setItem('mp_lang', l); location.reload(); }
+function setLang(l) { if (l === LANG) return; localStorage.setItem('lx_lang', l); location.reload(); }
 
 const I18N_RULES = [
   [/Хайрцгийн хэмжээ = зах зээлийн үнэлгээ \((\d+) хувьцаа\)\. Саарал нь ([\d-]+)-нд арилжигдаагүй\./, 'Tile size = market cap ($1 stocks). Grey = not traded on $2.'],
@@ -838,7 +840,7 @@ const I18N_DICT = {
   'Монголын хөрөнгийн бирж': 'Mongolian Stock Exchange',
   'Нүүр': 'Home', 'Хувьцаа': 'Stocks', 'Бонд': 'Bonds', 'ХБҮЦ': 'ABS', 'Сан': 'Funds', 'ЗГДҮЦ': 'Gov. Securities',
   'Шинэчлэгдсэн': 'Updated', 'Өгөгдөл': 'Data', 'Өгөгдөл сүүлд шинэчлэгдсэн огноо': 'Date the data was last updated',
-  'Ачааллаж байна...': 'Loading...', 'Ачаалж байна...': 'Loading...',
+  'Ачааллаж байна...': 'Loading...', 'Хязгаарлагдмал өгөгдөлтэй demo хувилбар': 'Demo version — limited data', 'Ачаалж байна...': 'Loading...',
   // нүүр
   'Сайн өгөгдлийн засаглал. Хөрвөх чадвартай зах зээл.': 'Lucid data. Liquid market.',
   'Монголын хөрөнгийн зах зээлийн өгөгдөл': "Mongolia's capital market data",
@@ -1755,7 +1757,7 @@ function setView(view, btn) {
   document.getElementById('tabTradeHist').style.display = (view === 'tradehist') ? '' : 'none';
   document.getElementById('tabOwnership').style.display = (view === 'ownership') ? '' : 'none';
   document.getElementById('tabFinancials').style.display = (view === 'financials') ? '' : 'none';
-  if (view === 'financials' && currentSym) loadFinancials(currentSym);
+  if (view === 'financials' && currentSym) { finState.sub = 'charts'; loadFinancials(currentSym); }
   if (view === 'general' && currentSym) {
     loadProfile(currentSym);
   }
